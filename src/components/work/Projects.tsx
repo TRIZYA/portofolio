@@ -6,9 +6,10 @@ interface ProjectsProps {
   range?: [number, number?];
   exclude?: string[];
   className?: string;
+  compact?: boolean;
 }
 
-export function Projects({ range, exclude, className }: ProjectsProps) {
+export function Projects({ range, exclude, className, compact = false }: ProjectsProps) {
   let allProjects = getPosts(["src", "app", "work", "projects"]);
 
   // Exclude by slug (exact match)
@@ -37,6 +38,7 @@ export function Projects({ range, exclude, className }: ProjectsProps) {
           content={post.content}
           avatars={post.metadata.team?.map((member) => ({ src: member.avatar })) || []}
           link={post.metadata.link || ""}
+          compact={compact}
         />
       ))}
     </Column>

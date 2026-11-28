@@ -14,6 +14,7 @@ interface ProjectCardProps {
   description: string;
   avatars: { src: string }[];
   link: string;
+  compact?: boolean;
 }
 
 interface ProjectImageCarouselProps {
@@ -24,56 +25,95 @@ interface ProjectImageCarouselProps {
 
 function ProjectImageCarousel({ images, title, priority }: ProjectImageCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [loadedImage, setLoadedImage] = useState<string | null>(null);
+  const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
   const [failedImage, setFailedImage] = useState<string | null>(null);
-  const touchStartX = useRef<number | null>(null);
+  const [dragOffset, setDragOffset] = useState(0);
+  const pointerStartX = useRef<number | null>(null);
   const activeImage = images[activeIndex];
 
   if (!activeImage) {
     return null;
   }
 
-  const showPrevious = () => setActiveIndex((index) => Math.max(index - 1, 0));
-  const showNext = () => setActiveIndex((index) => Math.min(index + 1, images.length - 1));
+  const showPrevious = () => {
+    setActiveIndex((index) => Math.max(index - 1, 0));
+  };
+  const showNext = () => {
+    setActiveIndex((index) => Math.min(index + 1, images.length - 1));
+  };
 
   return (
     <>
       <div
         className={styles.carousel}
-        onTouchStart={(event) => {
-          touchStartX.current = event.touches[0]?.clientX ?? null;
+        onPointerDown={(event) => {
+          if (
+            (event.pointerType === "mouse" && event.button !== 0) ||
+            (event.target as HTMLElement).closest("button")
+          ) {
+            return;
+          }
+          pointerStartX.current = event.clientX;
+          event.currentTarget.setPointerCapture(event.pointerId);
         }}
-        onTouchEnd={(event) => {
-          if (touchStartX.current === null) return;
+        onPointerMove={(event) => {
+          if (pointerStartX.current !== null) {
+            setDragOffset(event.clientX - pointerStartX.current);
+          }
+        }}
+        onPointerUp={(event) => {
+          if (pointerStartX.current === null) return;
 
-          const distance =
-            touchStartX.current - (event.changedTouches[0]?.clientX ?? touchStartX.current);
-          if (Math.abs(distance) > 50) {
-            if (distance > 0) showNext();
+          const distance = event.clientX - pointerStartX.current;
+          const threshold = event.currentTarget.clientWidth * 0.2;
+          if (Math.abs(distance) > threshold) {
+            if (distance < 0) showNext();
             else showPrevious();
           }
 
-          touchStartX.current = null;
+          pointerStartX.current = null;
+          setDragOffset(0);
+          event.currentTarget.releasePointerCapture(event.pointerId);
         }}
+        onPointerCancel={(event) => {
+          pointerStartX.current = null;
+          setDragOffset(0);
+          if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+            event.currentTarget.releasePointerCapture(event.pointerId);
+          }
+        }}
+        onDragStart={(event) => event.preventDefault()}
       >
-        {loadedImage !== activeImage && failedImage !== activeImage && (
-          <output className={styles.loading}>Memuat gambar…</output>
+        {!loadedImages.has(activeImage) && failedImage !== activeImage && (
+          <output className={styles.loading}>Loading</output>
         )}
         {failedImage === activeImage && (
           <output className={styles.loading}>Gambar gagal dimuat</output>
         )}
-        <Image
-          key={activeImage}
-          src={activeImage}
-          alt={`${title} — gambar ${activeIndex + 1}`}
-          fill
-          sizes="(max-width: 960px) 100vw, 960px"
-          priority={priority && activeIndex === 0}
-          className={styles.image}
-          style={{ opacity: loadedImage === activeImage ? 1 : 0 }}
-          onLoad={() => setLoadedImage(activeImage)}
-          onError={() => setFailedImage(activeImage)}
-        />
+        <div
+          className={`${styles.track} ${pointerStartX.current !== null ? styles.dragging : ""}`}
+          style={{
+            transform: `translateX(calc(-${activeIndex * 100}% + ${dragOffset}px))`,
+          }}
+        >
+          {images.map((image, index) => (
+            <div className={styles.slide} key={image}>
+              <Image
+                src={image}
+                alt={`${title} — gambar ${index + 1}`}
+                fill
+                sizes="(max-width: 960px) 100vw, 960px"
+                priority={priority && index === 0}
+                className={styles.image}
+                style={{ opacity: loadedImages.has(image) ? 1 : 0 }}
+                onLoad={() =>
+                  setLoadedImages((imagesLoaded) => new Set(imagesLoaded).add(image))
+                }
+                onError={() => setFailedImage(image)}
+              />
+            </div>
+          ))}
+        </div>
         {images.length > 1 && activeIndex > 0 && (
           <button
             type="button"
@@ -122,16 +162,17 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   description,
   avatars,
   link,
+  compact = false,
 }) => {
   return (
-    <Column fillWidth gap="m">
-      <ProjectImageCarousel images={images} title={title} priority={priority} />
+    <Column fillWidth gap="m" className={compact ? styles.compact : undefined}>
+      {!compact && <ProjectImageCarousel images={images} title={title} priority={priority} />}
       <Flex
         s={{ direction: "column" }}
         fillWidth
         paddingX="s"
-        paddingTop="12"
-        paddingBottom="24"
+        paddingTop={compact ? "0" : "12"}
+        paddingBottom={compact ? "0" : "24"}
         gap="l"
       >
         {title && (

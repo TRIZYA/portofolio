@@ -169,8 +169,12 @@
   }
 
   .homeProjects {
-    margin-bottom: 0 !important;
-  }
+      width: min(100%, 640px) !important;
+      max-width: 640px !important;
+      margin: 0 auto !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
 
   .blogSection {
     gap: 12px !important;
