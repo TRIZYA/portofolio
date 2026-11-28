@@ -9,3 +9,4 @@ export { ScrollToHash } from "@/components/ScrollToHash";
 export { ThemeToggle } from "@/components/ThemeToggle";
 export { CustomMDX } from "@/components/mdx";
 export { HeroParticleImage, HERO_GLASS_CONFIG } from "@/components/HeroParticleImage";
+export { PlexusBackground } from "@/components/PlexusBackground";

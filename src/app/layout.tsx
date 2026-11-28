@@ -13,7 +13,7 @@ import {
   RevealFx,
   SpacingToken,
 } from "@once-ui-system/core";
-import { Footer, Header, RouteGuard, Providers } from "@/components";
+import { Footer, Header, RouteGuard, Providers, PlexusBackground } from "@/components";
 import { baseURL, effects, fonts, style, dataStyle, home, person } from "@/resources";
 
 
@@ -123,11 +123,13 @@ export default async function RootLayout({
           as="body"
           background="page"
           fillWidth
+          style={{ position: "relative", minHeight: "100vh" }}
           style={{ minHeight: "100vh" }}
           margin="0"
           padding="0"
           horizontal="center"
         >
+          <PlexusBackground />
           <RevealFx fill position="absolute">
             <Background
               mask={{
