@@ -48,8 +48,14 @@ const socialPlatforms: Record<string, SocialPlatform> = {
     name: "whatsapp",
     icon: "whatsapp",
     label: "WhatsApp",
-    generateUrl: (title, url) => 
+    generateUrl: (title, url) =>
       `https://wa.me/?text=${encodeURIComponent(`${title} ${url}`)}`,
+  },
+  instagram: {
+    name: "instagram",
+    icon: "instagram",
+    label: "Instagram",
+    generateUrl: (_title, url) => `https://www.instagram.com/direct/new/?text=${encodeURIComponent(url)}`,
   },
   reddit: {
     name: "reddit",
@@ -68,40 +74,23 @@ const socialPlatforms: Record<string, SocialPlatform> = {
   email: {
     name: "email",
     icon: "email",
-    label: "Email",
-    generateUrl: (title, url) => 
-      `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`Check out this post: ${url}`)}`,
+    label: "Gmail",
+    generateUrl: (title, url) =>
+      `https://mail.google.com/mail/?view=cm&fs=1&su=${encodeURIComponent(title)}&body=${encodeURIComponent(`Check out this post: ${url}`)}`,
   },
 };
 
 export function ShareSection({ title, url }: ShareSectionProps) {
   const { addToast } = useToast();
-  // Don't render if sharing is disabled
+
   if (!socialSharing.display) {
     return null;
   }
 
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      addToast({
-        variant: "success",
-        message: "Link copied to clipboard",
-      });
-    } catch (err) {
-      console.error('Failed to copy: ', err);
-      addToast({
-        variant: "danger",
-        message: "Failed to copy link",
-      });
-    }
-  };
-
-  // Get enabled platforms
   const enabledPlatforms = Object.entries(socialSharing.platforms)
-    .filter(([_, enabled]) => enabled && _ !== 'copyLink')
+    .filter(([platformKey, enabled]) => enabled && platformKey !== "copyLink")
     .map(([platformKey]) => ({ key: platformKey, ...socialPlatforms[platformKey] }))
-    .filter(platform => platform.name); // Filter out platforms that don't exist in our definitions
+    .filter((platform) => platform.name);
 
   return (
     <Row fillWidth center gap="16" marginTop="32" marginBottom="16">
@@ -109,16 +98,35 @@ export function ShareSection({ title, url }: ShareSectionProps) {
         Share this post:
       </Text>
       <Row data-border="rounded" gap="16" horizontal="center" wrap>
-        {enabledPlatforms.map((platform, index) => (
-          <Button key={index} variant="secondary" size="s" href={platform.generateUrl(title, url)} prefixIcon={platform.icon} />
+        {enabledPlatforms.map((platform) => (
+          <Button
+            key={platform.key}
+            variant="secondary"
+            size="s"
+            href={platform.key === "instagram" ? undefined : platform.generateUrl(title, url)}
+            onClick={
+              platform.key === "instagram"
+                ? async () => {
+                    await navigator.clipboard.writeText(`${title}\n${url}`);
+                    window.open("https://www.instagram.com/", "_blank", "noopener,noreferrer");
+                    addToast({ variant: "success", message: "Pesan disalin. Tempel ke Instagram Story atau pesan." });
+                  }
+                : undefined
+            }
+            prefixIcon={platform.icon}
+            aria-label={`Share on ${platform.label}`}
+          />
         ))}
-        
         {socialSharing.platforms.copyLink && (
           <Button
             variant="secondary"
             size="s"
-            onClick={handleCopy}
-            prefixIcon="openLink"
+            prefixIcon="link"
+            aria-label="Copy post link"
+            onClick={async () => {
+              await navigator.clipboard.writeText(url);
+              addToast({ variant: "success", message: "Link copied to clipboard" });
+            }}
           />
         )}
       </Row>

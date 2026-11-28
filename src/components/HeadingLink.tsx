@@ -1,7 +1,5 @@
-"use client";
-
 import React, { JSX } from "react";
-import { Heading, Flex, IconButton, useToast } from "@once-ui-system/core";
+import { Heading, Flex } from "@once-ui-system/core";
 
 import styles from "@/components/HeadingLink.module.scss";
 
@@ -13,26 +11,6 @@ interface HeadingLinkProps {
 }
 
 export const HeadingLink: React.FC<HeadingLinkProps> = ({ id, level, children, style }) => {
-  const { addToast } = useToast();
-
-  const copyURL = (id: string): void => {
-    const url = `${window.location.origin}${window.location.pathname}#${id}`;
-    navigator.clipboard.writeText(url).then(
-      () => {
-        addToast({
-          variant: "success",
-          message: "Link copied to clipboard.",
-        });
-      },
-      () => {
-        addToast({
-          variant: "danger",
-          message: "Failed to copy link.",
-        });
-      },
-    );
-  };
-
   const variantMap = {
     1: "display-strong-xs",
     2: "heading-strong-xl",
@@ -46,24 +24,10 @@ export const HeadingLink: React.FC<HeadingLinkProps> = ({ id, level, children, s
   const asTag = `h${level}` as keyof JSX.IntrinsicElements;
 
   return (
-    <Flex
-      style={style}
-      onClick={() => copyURL(id)}
-      className={styles.control}
-      vertical="center"
-      gap="4"
-    >
+    <Flex style={style} className={styles.control} vertical="center">
       <Heading className={styles.text} id={id} variant={variant} as={asTag}>
         {children}
       </Heading>
-      <IconButton
-        className={styles.visibility}
-        size="s"
-        icon="openLink"
-        variant="ghost"
-        tooltip="Copy"
-        tooltipPosition="right"
-      />
     </Flex>
   );
 };

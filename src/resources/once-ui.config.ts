@@ -14,7 +14,7 @@ import {
 import { home, person, social } from "./content";
 
 // IMPORTANT: Replace with your own domain address - it's used for SEO in meta tags and schema
-const baseURL: string = "https://demo.magic-portfolio.com";
+const baseURL: string = "https://achyar-portfolio.vercel.app";
 
 const routes: RoutesConfig = {
   "/": true,
@@ -207,7 +207,8 @@ const socialSharing: SocialSharingConfig = {
     linkedin: true,
     facebook: false,
     pinterest: false,
-    whatsapp: false,
+    whatsapp: true,
+    instagram: true,
     reddit: false,
     telegram: false,
     email: true,

@@ -158,6 +158,7 @@ export type SocialSharingConfig = {
     facebook: boolean;
     pinterest: boolean;
     whatsapp: boolean;
+    instagram: boolean;
     reddit: boolean;
     telegram: boolean;
     email: boolean;
