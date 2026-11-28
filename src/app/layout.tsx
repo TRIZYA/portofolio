@@ -124,7 +124,6 @@ export default async function RootLayout({
           background="page"
           fillWidth
           style={{ position: "relative", minHeight: "100vh" }}
-          style={{ minHeight: "100vh" }}
           margin="0"
           padding="0"
           horizontal="center"
