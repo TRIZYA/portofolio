@@ -210,7 +210,7 @@ export default function Home() {
         </Column>
       </Row>
       <RevealFx className={styles.projectSection} translateY="16" delay={0.6}>
-        <Projects className={styles.homeProjects} range={[1, 1]} compact />
+        <Projects className={styles.homeProjects} range={[1, 1]} />
       </RevealFx>
       {routes["/blog"] && (
         <Column className={styles.blogSection} fillWidth gap="24" marginBottom="l">
