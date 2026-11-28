@@ -44,7 +44,7 @@ export function PlexusBackground() {
         nodes.forEach((other) => {
           const distance = Math.hypot(node.x - other.x, node.y - other.y);
           if (distance > 0 && distance < LINK_DISTANCE) {
-            ctx.strokeStyle = `rgba(${color},${0.12 * (1 - distance / LINK_DISTANCE)})`;
+            ctx.strokeStyle = `rgba(${color},${0.16 * (1 - distance / LINK_DISTANCE)})`;
             ctx.lineWidth = 0.7;
             ctx.beginPath();
             ctx.moveTo(node.x, node.y);
