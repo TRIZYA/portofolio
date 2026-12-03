@@ -1,6 +1,6 @@
 "use client";
 
-import { AvatarGroup, Column, Flex, Heading, Icon, SmartLink, Text } from "@once-ui-system/core";
+import { AvatarGroup, Button, Column, Flex, Heading, Icon, SmartLink, Text } from "@once-ui-system/core";
 import Image from "next/image";
 import { useRef, useState } from "react";
 import styles from "./ProjectCard.module.scss";
@@ -15,6 +15,7 @@ interface ProjectCardProps {
   avatars: { src: string }[];
   link: string;
   compact?: boolean;
+  showAllLink?: boolean;
 }
 
 interface ProjectImageCarouselProps {
@@ -163,6 +164,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   avatars,
   link,
   compact = false,
+  showAllLink = false,
 }) => {
   return (
     <Column fillWidth gap="m" className={compact ? styles.compact : undefined}>
@@ -186,7 +188,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
           <Column flex={7} gap="16">
             {avatars?.length > 0 && <AvatarGroup avatars={avatars} size="m" reverse />}
             {description?.trim() && (
-              <Text wrap="balance" variant="body-default-s" onBackground="neutral-weak">
+              <Text wrap="balance" variant="body-default-m" onBackground="neutral-medium">
                 {description}
               </Text>
             )}
@@ -210,6 +212,20 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
                 </SmartLink>
               )}
             </Flex>
+            {showAllLink && (
+              <div className={styles.allProjectsAction}>
+                <Button
+                  href="/work"
+                  variant="secondary"
+                  size="s"
+                  weight="default"
+                  prefixIcon="grid"
+                  className={styles.allProjectsButton}
+                >
+                  Lihat semua proyek
+                </Button>
+              </div>
+            )}
           </Column>
         )}
       </Flex>

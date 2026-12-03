@@ -7,9 +7,16 @@ interface ProjectsProps {
   exclude?: string[];
   className?: string;
   compact?: boolean;
+  showAllLink?: boolean;
 }
 
-export function Projects({ range, exclude, className, compact = false }: ProjectsProps) {
+export function Projects({
+  range,
+  exclude,
+  className,
+  compact = false,
+  showAllLink = false,
+}: ProjectsProps) {
   let allProjects = getPosts(["src", "app", "work", "projects"]);
 
   // Exclude by slug (exact match)
@@ -26,7 +33,7 @@ export function Projects({ range, exclude, className, compact = false }: Project
     : sortedProjects;
 
   return (
-    <Column className={className} fillWidth gap="xl" marginBottom="40" paddingX="l">
+    <Column className={className} fillWidth gap="24" marginBottom="24" paddingX="l">
       {displayedProjects.map((post, index) => (
         <ProjectCard
           priority={index < 2}
@@ -39,6 +46,7 @@ export function Projects({ range, exclude, className, compact = false }: Project
           avatars={post.metadata.team?.map((member) => ({ src: member.avatar })) || []}
           link={post.metadata.link || ""}
           compact={compact}
+          showAllLink={showAllLink && index === displayedProjects.length - 1}
         />
       ))}
     </Column>

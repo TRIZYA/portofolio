@@ -138,6 +138,27 @@
   background: var(--neutral-on-background-strong);
 }
 
+.allProjectsAction {
+  display: flex;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.allProjectsAction .allProjectsButton {
+  margin-left: -4px;
+  justify-content: flex-start;
+  padding-inline: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+
+  &:hover {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+  }
+}
+
 @media (hover: none) {
   .control {
     opacity: 1;

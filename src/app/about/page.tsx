@@ -123,8 +123,8 @@ export default function About() {
             </Heading>
             <Text
               className={styles.textAlign}
-              variant="display-default-xs"
-              onBackground="neutral-weak"
+              variant="heading-default-s"
+              onBackground="neutral-medium"
             >
               {person.role}
             </Text>
@@ -203,7 +203,7 @@ export default function About() {
                         (achievement: React.ReactNode, index: number) => (
                           <Text
                             as="li"
-                            variant="body-default-m"
+                            variant="body-default-l"
                             className={styles.paragraphText}
                             key={`${experience.company}-${index}`}
                           >
@@ -244,8 +244,8 @@ export default function About() {
                     </Row>
                     <Text
                       as="p"
-                      variant="heading-default-xs"
-                      onBackground="neutral-weak"
+                      variant="body-default-l"
+                      onBackground="neutral-medium"
                       className={styles.paragraphText}
                     >
                       {institution.description}
@@ -274,8 +274,8 @@ export default function About() {
                     </Text>
                     <Text
                       as="p"
-                      variant="body-default-m"
-                      onBackground="neutral-weak"
+                      variant="body-default-l"
+                      onBackground="neutral-medium"
                       className={styles.paragraphText}
                     >
                       {skill.description}

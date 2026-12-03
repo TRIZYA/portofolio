@@ -2,11 +2,11 @@ import {
   Heading,
   Text,
   Button,
-  Avatar,
   RevealFx,
   Column,
   Badge,
   Row,
+  Tag,
   Schema,
   Meta,
   Line,
@@ -52,7 +52,7 @@ export default function Home() {
           width: "100%",
           maxWidth: "1320px",
           margin: "0 auto",
-          padding: "0 20px",
+          padding: "0 var(--home-content-gutter)",
           boxSizing: "border-box",
         }}
       >
@@ -67,10 +67,10 @@ export default function Home() {
               <Badge
                 className={styles.heroBadge}
                 background="brand-alpha-weak"
-                paddingX="12"
-                paddingY="4"
+                paddingX="16"
+                paddingY="8"
                 onBackground="neutral-strong"
-                textVariant="label-default-s"
+                textVariant="label-default-m"
                 arrow={false}
                 href={home.featured.href}
               >
@@ -152,10 +152,10 @@ export default function Home() {
               <Badge
                 className={styles.heroBadge}
                 background="brand-alpha-weak"
-                paddingX="12"
-                paddingY="4"
+                paddingX="16"
+                paddingY="8"
                 onBackground="neutral-strong"
-                textVariant="label-default-s"
+                textVariant="label-default-m"
                 arrow={false}
                 href={home.featured.href}
               >
@@ -171,7 +171,7 @@ export default function Home() {
           <RevealFx translateY="8" delay={0.2} fillWidth horizontal="start" paddingBottom="32">
             <Text
               wrap="balance"
-              onBackground="neutral-weak"
+              onBackground="neutral-medium"
               variant="heading-default-xl"
               className={styles.heroText}
             >
@@ -184,58 +184,73 @@ export default function Home() {
             horizontal="start"
             className={styles.heroButtonWrap}
           >
-            <Button
-              id="about"
-              data-border="rounded"
-              href={about.path}
-              variant="secondary"
-              size="m"
-              weight="default"
-              arrowIcon
-              className={styles.heroCta}
-            >
-              <Row gap="8" vertical="center" paddingRight="4">
-                {about.avatar.display && (
-                  <Avatar
-                    marginRight="8"
-                    style={{ marginLeft: "-0.75rem" }}
-                    src={person.avatar}
-                    size="m"
-                  />
-                )}
-                {about.title}
-              </Row>
-            </Button>
+            <Row gap="12" wrap>
+              <Button
+                id="about-dimas"
+                data-border="rounded"
+                href={about.path}
+                variant="secondary"
+                size="s"
+                weight="default"
+                prefixIcon="person"
+                className={styles.heroCta}
+              >
+                About Dimas
+              </Button>
+              <Button
+                id="download-cv"
+                data-border="rounded"
+                href="/cv/cv-dimas-achyar-t.pdf"
+                download
+                prefixIcon="download"
+                variant="secondary"
+                size="s"
+                weight="default"
+                className={styles.heroCta}
+              >
+                Download CV
+              </Button>
+            </Row>
           </RevealFx>
         </Column>
       </Row>
+      <RevealFx fillWidth translateY="12" delay={0.55} horizontal="center">
+        <Column fillWidth gap="12" paddingX="l" horizontal="center">
+          <Heading as="h2" variant="heading-strong-s" align="center">
+            Teknologi
+          </Heading>
+          <Row gap="8" wrap horizontal="center">
+            {about.technical.skills.flatMap((skill) => skill.tags ?? []).map((tag) => (
+              <Tag key={tag.name} size="l" prefixIcon={tag.icon}>
+                {tag.name}
+              </Tag>
+            ))}
+          </Row>
+        </Column>
+      </RevealFx>
       <RevealFx className={styles.projectSection} translateY="16" delay={0.6}>
-        <Projects className={styles.homeProjects} range={[1, 1]} />
+        <Projects className={styles.homeProjects} range={[1, 3]} showAllLink />
       </RevealFx>
       {routes["/blog"] && (
-        <Column className={styles.blogSection} fillWidth gap="24" marginBottom="l">
-          <Row className={styles.blogDivider} fillWidth paddingRight="64">
-            <Line maxWidth={48} />
+        <Column className={styles.blogSection} fillWidth gap="24">
+          <Row className={styles.blogDivider} fillWidth>
+            <Line fillWidth />
           </Row>
-          <Row
+          <Column
             className={styles.blogContent}
             fillWidth
+            paddingX="l"
             gap="24"
-            marginTop="40"
-            s={{ direction: "column" }}
           >
-            <Row className={styles.blogTitle} flex={1} paddingLeft="l" paddingTop="24">
+            <Row className={styles.blogTitle} fillWidth>
               <Heading as="h2" variant="display-strong-xs" wrap="balance">
                 Latest from the blog
               </Heading>
             </Row>
-            <Row className={styles.blogPosts} flex={3} paddingX="20">
+            <Row className={styles.blogPosts} fillWidth>
               <Posts range={[1, 2]} columns="2" />
             </Row>
-          </Row>
-          <Row className={styles.blogDivider} fillWidth paddingLeft="64" horizontal="end">
-            <Line maxWidth={48} />
-          </Row>
+          </Column>
         </Column>
       )}
     </Column>
